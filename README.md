@@ -2,9 +2,18 @@
 
 **Review English prose with an editorial policy you can inspect and change.** The `text-review` skill checks grammar, style, vocabulary, and formatting. An optional scientific review covers manuscript structure, claims, and numerical consistency. Only the optional statistical runner requires R.
 
-## Try it on a sentence
+## How to invoke the skill
 
-Start with the instructions for [Codex](#install-in-codex), [Claude.ai](#use-in-claudeai), or [Claude Code](#use-in-claude-code). The examples use Codex's `$text-review` prefix. In Claude Code, use `/text-review`. In Claude.ai, ask Claude to use the `text-review` skill by name.
+| Platform and setup | How to start a review after installation |
+| --- | --- |
+| [ChatGPT](#install-in-chatgpt) | Ask ChatGPT to use the `text-review` skill by name. |
+| [Codex](#install-in-codex) | Type `$text-review` followed by your instructions. |
+| [Claude.ai](#use-in-claudeai) | Ask Claude to use the `text-review` skill by name. |
+| [Claude Code](#use-in-claude-code) | Type `/text-review` followed by your instructions. |
+
+The [review options](#choose-a-review) are the same across platforms. In examples that start with `$text-review`, replace that prefix with the invocation for your platform.
+
+## Try it on a sentence
 
 ```text
 $text-review mode=grammar output=annotated
@@ -13,6 +22,17 @@ The list of changes are on the last page.
 ```
 
 The expected correction is “The list of changes **is** on the last page.” The annotation should cite G09 because *list* is the singular subject. For a first review of a longer document, use `output=audit` to see proposed edits before changing the text.
+
+## Install in ChatGPT
+
+1. [Download the repository ZIP](https://github.com/CPernet/Strunk-and-White-Skill/archive/refs/heads/main.zip). Keep `SKILL.md`, `references/`, and `scripts/` together.
+2. In ChatGPT, open **Skills** and select **Add > Upload from your computer**.
+3. Upload the ZIP. Once the scan finishes, check that `text-review` appears under **Installed**.
+4. Attach your manuscript or paste the text into a chat. For example, try this prompt.
+
+> Use the text-review skill with scientific=on, profile=personal, and output=annotated to review the attached manuscript. Explain each change using its rule ID.
+
+Skills and uploads depend on your account and workspace settings. If either is unavailable, follow [Use without installation](#use-without-installation). See [OpenAI's guide to Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) for details.
 
 ## Install in Codex
 
