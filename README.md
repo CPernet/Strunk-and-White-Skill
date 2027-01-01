@@ -36,14 +36,29 @@ Skills and uploads depend on your account and workspace settings. If either is u
 
 ## Install in Codex
 
-Download and extract the repository or use an existing local checkout. Copy the folder containing [SKILL.md](SKILL.md) and its [references](references/) directory together. Name the destination folder `text-review`. Choose one location to avoid duplicate entries.
+Download and extract the repository or use an existing local checkout. Copy the folder containing [SKILL.md](SKILL.md), [references](references/), and [scripts](scripts/) together. Name the destination folder `text-review`. Choose one location to avoid duplicate entries.
 
 | Scope | Destination |
 | --- | --- |
 | All your projects | `$HOME/.agents/skills/text-review/` |
 | One project | `.agents/skills/text-review/` inside that project's root |
 
-For example, run the following in PowerShell from the extracted repository root for a personal installation. It stops if the destination already exists.
+For a personal installation, run one of these examples from the repository root. Both stop if the destination already exists.
+
+**Bash (Linux, macOS, or Git Bash on Windows)**
+
+```bash
+(
+  set -e
+  parent="$HOME/.agents/skills"
+  destination="$parent/text-review"
+  mkdir -p "$parent"
+  mkdir "$destination"
+  cp -R SKILL.md references scripts LICENSE NOTICE.md CITATION.cff README.md "$destination/"
+)
+```
+
+**PowerShell**
 
 ```powershell
 $destination = Join-Path $HOME '.agents/skills/text-review'
@@ -80,7 +95,29 @@ Copy the skill folder into **one** of the following locations. Keep `SKILL.md` a
 | All local projects | `~/.claude/skills/text-review/` |
 | Current project | `.claude/skills/text-review/` under the project root |
 
-On Windows, the [PowerShell example above](#install-in-codex) also works for a personal Claude Code installation. Change the destination in the first line to `$destination = Join-Path $HOME '.claude/skills/text-review'`.
+For a personal installation, run one of these examples from the repository root. Both stop if the destination already exists.
+
+**Bash (Linux, macOS, or Git Bash on Windows)**
+
+```bash
+(
+  set -e
+  parent="$HOME/.claude/skills"
+  destination="$parent/text-review"
+  mkdir -p "$parent"
+  mkdir "$destination"
+  cp -R SKILL.md references scripts LICENSE NOTICE.md CITATION.cff README.md "$destination/"
+)
+```
+
+**PowerShell**
+
+```powershell
+$destination = Join-Path $HOME '.claude/skills/text-review'
+if (Test-Path -LiteralPath $destination) { throw 'A text-review installation already exists.' }
+New-Item -ItemType Directory -Path $destination -Force | Out-Null
+Copy-Item -LiteralPath 'SKILL.md','references','scripts','LICENSE','NOTICE.md','CITATION.cff','README.md' -Destination $destination -Recurse
+```
 
 Open Claude Code in the project containing your draft. Type `/text-review` and supply the review options and filename in the same prompt. Replace `draft.md` with your own file.
 
