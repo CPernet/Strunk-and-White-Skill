@@ -1,0 +1,37 @@
+cff-version: "1.2.0"
+message: "Please cite this skill when it contributes to your work. Include the commit identifier for the revision used."
+type: software
+title: "Strunk-and-White: A configurable text review skill for English and scientific writing"
+authors:
+  - family-names: Pernet
+    given-names: Cyril
+license: CC-BY-4.0
+abstract: "A Markdown skill for reviewing English prose with configurable grammar, style, usage, formatting, and scientific manuscript guidance."
+keywords:
+  - scientific writing
+  - proofreading
+  - editorial style
+  - agent skills
+references:
+  - type: article
+    title: '"statcheck": Automatically detect statistical reporting inconsistencies to increase reproducibility of meta-analyses'
+    authors:
+      - family-names: Nuijten
+        given-names: Michèle B.
+      - family-names: Polanin
+        given-names: Joshua R.
+    year: 2020
+    journal: Research Synthesis Methods
+    volume: 11
+    issue: 5
+    start: 574
+    end: 579
+    doi: "10.1002/jrsm.1408"
+  - type: software
+    title: "statcheck: Extract Statistics from Articles and Recompute P-Values"
+    authors:
+      - family-names: Nuijten
+        given-names: Michèle B.
+      - family-names: Epskamp
+        given-names: Sacha
+    url: "https://cran.r-project.org/package=statcheck"
